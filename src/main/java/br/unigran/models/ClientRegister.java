@@ -1,14 +1,22 @@
-package br.unigran.telascadastro;
+package br.unigran.models;
+
 import javax.swing.*;
+import java.awt.event.ActionListener;
 
-public class CadastroCliente extends JDialog {
+public class ClientRegister extends JDialog {
 
-    public CadastroCliente(boolean modal) {
-        setModal(true);
+    // Atributos declarados aqui para serem acessíveis em outros métodos
+    private JTextField txtCodigo, txtNome, txtCpf, txtTelefone, txtEmail, txtEndereco;
+    private JButton btnSalvar, btnCancelar;
+
+    public ClientRegister(boolean modal) {
+        setModal(modal);
         setTitle("Cadastro de Cliente");
         setSize(420, 380);
-        setLayout(null); // uso de setBounds
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(null);
+
+        // JDialog deve usar DISPOSE_ON_CLOSE em vez de EXIT_ON_CLOSE
+        setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
 
         init();
@@ -20,7 +28,7 @@ public class CadastroCliente extends JDialog {
         lblCodigo.setBounds(20, 20, 120, 25);
         add(lblCodigo);
 
-        JTextField txtCodigo = new JTextField();
+        txtCodigo = new JTextField();
         txtCodigo.setBounds(140, 20, 220, 25);
         add(txtCodigo);
 
@@ -29,7 +37,7 @@ public class CadastroCliente extends JDialog {
         lblNome.setBounds(20, 60, 120, 25);
         add(lblNome);
 
-        JTextField txtNome = new JTextField();
+        txtNome = new JTextField();
         txtNome.setBounds(140, 60, 220, 25);
         add(txtNome);
 
@@ -38,7 +46,7 @@ public class CadastroCliente extends JDialog {
         lblCpf.setBounds(20, 100, 120, 25);
         add(lblCpf);
 
-        JTextField txtCpf = new JTextField();
+        txtCpf = new JTextField();
         txtCpf.setBounds(140, 100, 220, 25);
         add(txtCpf);
 
@@ -47,7 +55,7 @@ public class CadastroCliente extends JDialog {
         lblTelefone.setBounds(20, 140, 120, 25);
         add(lblTelefone);
 
-        JTextField txtTelefone = new JTextField();
+        txtTelefone = new JTextField();
         txtTelefone.setBounds(140, 140, 220, 25);
         add(txtTelefone);
 
@@ -56,7 +64,7 @@ public class CadastroCliente extends JDialog {
         lblEmail.setBounds(20, 180, 120, 25);
         add(lblEmail);
 
-        JTextField txtEmail = new JTextField();
+        txtEmail = new JTextField();
         txtEmail.setBounds(140, 180, 220, 25);
         add(txtEmail);
 
@@ -65,17 +73,20 @@ public class CadastroCliente extends JDialog {
         lblEndereco.setBounds(20, 220, 120, 25);
         add(lblEndereco);
 
-        JTextField txtEndereco = new JTextField();
+        txtEndereco = new JTextField();
         txtEndereco.setBounds(140, 220, 220, 25);
         add(txtEndereco);
 
         // Botões
-        JButton btnSalvar = new JButton("Salvar");
+        btnSalvar = new JButton("Salvar");
         btnSalvar.setBounds(100, 280, 90, 30);
         add(btnSalvar);
 
-        JButton btnCancelar = new JButton("Cancelar");
+        btnCancelar = new JButton("Cancelar");
         btnCancelar.setBounds(210, 280, 100, 30);
         add(btnCancelar);
+
     }
+    public void addSalvarListener(ActionListener al) { btnSalvar.addActionListener(al); }
+    public void addCancelarListener(ActionListener al) { btnCancelar.addActionListener(al); }
 }
