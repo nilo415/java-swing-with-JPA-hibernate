@@ -5,7 +5,6 @@ import java.awt.event.ActionListener;
 
 public class ClientRegister extends JDialog {
 
-    // Atributos declarados aqui para serem acessíveis em outros métodos
     private JTextField txtCodigo, txtNome, txtCpf, txtTelefone, txtEmail, txtEndereco;
     private JButton btnSalvar, btnCancelar;
 
@@ -15,7 +14,6 @@ public class ClientRegister extends JDialog {
         setSize(420, 380);
         setLayout(null);
 
-        // JDialog deve usar DISPOSE_ON_CLOSE em vez de EXIT_ON_CLOSE
         setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
 

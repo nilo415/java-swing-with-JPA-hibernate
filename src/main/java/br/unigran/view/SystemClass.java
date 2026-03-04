@@ -10,7 +10,6 @@ public class SystemClass {
             try {
                 UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
             } catch (Exception ignored) {
-                // se falhar, fica com o padrão mesmo
             }
 
             Main mainView = new Main();

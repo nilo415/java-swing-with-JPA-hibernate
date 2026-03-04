@@ -22,10 +22,9 @@ public class Main extends JFrame {
 
 
     private void initUi() {
-        // Fundo cinza “calmo”
         Color bg = new Color(54,54,54);
         getContentPane().setBackground(bg);
-        setLayout(new GridBagLayout()); // centraliza o "card" no meio
+        setLayout(new GridBagLayout());
 
         // Card branco central
         JPanel card = new JPanel();
@@ -50,7 +49,7 @@ public class Main extends JFrame {
         btnCadastroProduto = new JButton("Cadastro Produto");
         btnSair = new JButton("Sair");
 
-        // Botões com tamanho consistente
+        // Botões
         Dimension btnSize = new Dimension(240, 40);
         for (JButton b : new JButton[]{btnCadastroCliente, btnCadastroProduto, btnSair}) {
             b.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -59,7 +58,6 @@ public class Main extends JFrame {
             b.setFocusPainted(false);
         }
 
-        // Espaçamento vertical
         card.add(title);
         card.add(subtitle);
         card.add(btnCadastroCliente);
@@ -68,11 +66,9 @@ public class Main extends JFrame {
         card.add(Box.createVerticalStrut(18));
         card.add(btnSair);
 
-        // Centraliza o card na janela
         add(card, new GridBagConstraints());
     }
 
-    // Hooks pro controller
     public void addCadastroClienteListener(ActionListener al) {
         btnCadastroCliente.addActionListener(al);
     }
