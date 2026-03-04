@@ -1,4 +1,4 @@
-package br.unigran.models;
+package br.unigran.view;
 
 import javax.swing.*;
 import java.awt.event.ActionListener;
@@ -16,6 +16,17 @@ public class ProductRegister extends JDialog {
         setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         init();
+    }
+
+    public br.unigran.models.Produto getDados() {
+        br.unigran.models.Produto p = new br.unigran.models.Produto();
+        p.setCodigo(txtCodigo.getText());
+        p.setNome(txtNome.getText());
+        p.setDescricao(txtDescricao.getText());
+        p.setPreco(Double.valueOf(txtPreco.getText()));
+        p.setQuantidade(Integer.valueOf(txtQuantidade.getText()));
+        p.setCategoria(txtCategoria.getText());
+        return p;
     }
 
     private void init() {

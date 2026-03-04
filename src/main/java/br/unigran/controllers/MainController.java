@@ -1,8 +1,8 @@
 package br.unigran.controllers;
 
 import br.unigran.view.Main;
-import br.unigran.models.ClientRegister;
-import br.unigran.models.ProductRegister;
+import br.unigran.view.ClientRegister;
+import br.unigran.view.ProductRegister;
 
 public class MainController {
 

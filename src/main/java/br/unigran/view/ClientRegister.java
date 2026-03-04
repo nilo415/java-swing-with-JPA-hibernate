@@ -1,4 +1,4 @@
-package br.unigran.models;
+package br.unigran.view;
 
 import javax.swing.*;
 import java.awt.event.ActionListener;
@@ -20,6 +20,16 @@ public class ClientRegister extends JDialog {
         setLocationRelativeTo(null);
 
         init();
+    }
+
+    public br.unigran.models.Cliente getDados() {
+        br.unigran.models.Cliente c = new br.unigran.models.Cliente();
+        c.setNome(txtNome.getText());
+        c.setCpf(txtCpf.getText());
+        c.setTelefone(txtTelefone.getText());
+        c.setEmail(txtEmail.getText());
+        c.setEndereco(txtEndereco.getText());
+        return c;
     }
 
     private void init() {

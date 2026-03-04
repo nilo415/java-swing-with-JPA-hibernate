@@ -1,28 +1,28 @@
 package br.unigran.controllers;
-import br.unigran.models.ClientRegister;
-import javax.swing.*;
+
+import br.unigran.view.ClientRegister;
+import br.unigran.models.Cliente;
+import br.unigran.persistence.GenericDAO;
+import javax.swing.JOptionPane;
 
 public class ClientController {
     private final ClientRegister view;
+    private final GenericDAO dao;
 
     public ClientController(ClientRegister view) {
         this.view = view;
+        this.dao = new GenericDAO();
         bind();
     }
-    private void bind() {
-        view.addSalvarListener(e -> JOptionPane.showMessageDialog(view, "Salvo com sucesso!"));
-        view.addCancelarListener(e -> {
-            int resp = JOptionPane.showConfirmDialog(
-                    view,
-                    "Tem certeza que deseja cancelar?",
-                    "Confirmar",
-                    JOptionPane.YES_NO_CANCEL_OPTION
-            );
 
-            if (resp == JOptionPane.YES_OPTION) {
-                view.dispose(); // ou view.limparCampos(); view.dispose();
-            }
+    private void bind() {
+        view.addSalvarListener(e -> {
+            Cliente cliente = view.getDados();
+            dao.salvar(cliente);
+            JOptionPane.showMessageDialog(view, "Salvo no banco com sucesso!");
+            view.dispose();
         });
 
+        view.addCancelarListener(e -> view.dispose());
     }
 }
