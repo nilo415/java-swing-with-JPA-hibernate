@@ -17,7 +17,7 @@ public class Produto implements Serializable {
     private Integer quantidade;
     private String categoria;
 
-    public Produto() {} // Obrigatório
+    public Produto() {}
 
     public Integer getId() { return id; }
     public String getCodigo() { return codigo; }
